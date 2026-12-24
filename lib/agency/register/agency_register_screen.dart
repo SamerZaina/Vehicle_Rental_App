@@ -160,7 +160,6 @@ class _AgencyRegisterState extends State<AgencyRegister> {
                                   SizedBox(height: RSizes.spaceBtwItems),
                                   SecondButton(title: RTexts.loginBtn, onPressed: () async{
                                     final response = await DioClient.dio.get(ApiConstants.users);
-                                    print(response.data);
 
                                   }),
                                   SizedBox(height: RSizes.spaceBtwItems),

@@ -35,12 +35,10 @@ class AuthenticationRepository extends GetxController {
       return;
     }
     final token = await secureStorage.read(key: 'token');
-    print('$token');
     if (token != null && token.isNotEmpty) {
       // logged in
       final role = await secureStorage.read(key: 'role');
       if (role != null) {
-        print('from redirect $role');
         if (role == 'customer') {
           Get.offAll(() => NavigationMenu());
         } else if (role == 'agency') {
@@ -85,8 +83,6 @@ class AuthenticationRepository extends GetxController {
             options: Options(
                 contentType: 'multipart/form-data')
         );
-        print('REGISTER CUSTOMER RESPONSE: ${response.data}');
-        print('RAW TYPE: ${response.data.runtimeType}');
 
 
         if (response.data is! Map) {
@@ -112,12 +108,10 @@ class AuthenticationRepository extends GetxController {
 
         return user;
       } on DioException catch (e) {
-        print('REGISTER CUSTOMER DIO ERROR: ${e.response?.data}');
         final msg = e.response?.data is Map ? e.response?.data['message']
             ?.toString() : null;
         throw msg ?? 'خطأ اثناء الاتصال بالخادم';
       } catch (e) {
-        print('REGISTER CUSTOMER UNK ERROR: $e');
         throw e.toString();
       }
     }
@@ -161,8 +155,6 @@ class AuthenticationRepository extends GetxController {
             options: Options(
                 contentType: 'multipart/form-data')
         );
-        print('REGISTER AGENCY RESPONSE: ${response.data}');
-        print('RAW TYPE: ${response.data.runtimeType}');
 
         final data = response.data['data'] ?? response.data['user'];
         final token = response.data['token'];
@@ -180,12 +172,10 @@ class AuthenticationRepository extends GetxController {
 
         return user;
       } on DioException catch (e) {
-        print('REGISTER CUSTOMER DIO ERROR: ${e.response?.data}');
         final msg = e.response?.data is Map ? e.response?.data['message']
             ?.toString() : null;
         throw msg ?? 'خطأ اثناء الاتصال بالخادم';
       } catch (e) {
-        print('REGISTER CUSTOMER UNK ERROR: $e');
         throw e.toString();
       }
     }
@@ -204,7 +194,6 @@ class AuthenticationRepository extends GetxController {
             ApiConstants.login,
             data: body
         );
-        print('LOGIN RESPONSE: ${response.data}');
         final data = response.data['data'] ?? response.data['user'];
         final token = response.data['token'];
 
@@ -222,11 +211,9 @@ class AuthenticationRepository extends GetxController {
 
         return user;
       } on DioException catch (e) {
-        print('LOGIN DIO ERROR: ${e.response?.data ?? e.message}');
         final serverMsg = e.response?.data['message'];
         throw Exception(serverMsg ?? 'فشل تسجيل الدخول، حاول مرة أخرى');
       } catch (e) {
-        print('LOGIN UNKNOWN ERROR: $e');
         throw Exception('حدث خطأ غير متوقع أثناء تسجيل الدخول');
       }
     }
@@ -235,10 +222,7 @@ class AuthenticationRepository extends GetxController {
     Future<String?> refreshToken() async {
       try {
         final oldToken = await secureStorage.read(key: 'token');
-        print('OLD TOKEN: $oldToken');
         final response = await DioClient.dio.post(ApiConstants.refreshToken);
-        print('REFRESH STATUS: ${response.statusCode}');
-        print('REFRESH DATA: ${response.data}');
         final newToken = response.data['token'] ??
             response.data['data']?['token'];
 
@@ -246,11 +230,9 @@ class AuthenticationRepository extends GetxController {
             .toString()
             .isNotEmpty) {
           await secureStorage.write(
-              key: 'new_token', value: newToken.toString());
+              key: 'token', value: newToken.toString());
           return newToken.toString();
         }
-        final saved = await secureStorage.read(key: 'new_token');
-        print('SAVED TOKEN: $saved');
 
 
         return newToken;
@@ -265,10 +247,9 @@ class AuthenticationRepository extends GetxController {
     Future<void> logout() async {
       try {
         await secureStorage.delete(key: 'token');
-        await deviceStorage.remove('role');
+        await secureStorage.delete(key: 'role');
         Get.offAll(() => const LoginScreen());
       } catch (e) {
-        print('LOGOUT ERROR: $e');
         Get.offAll(() => const LoginScreen());
       }
     }

@@ -28,8 +28,8 @@ class LoginController extends GetxController {
   void onInit() async {
     emailController.text =
         await secureStorage.read(key: 'remember_email') ?? '';
-    passwordController.text =
-        await secureStorage.read(key: 'remember_password') ?? '';
+    // Older versions saved the password itself; remove it.
+    await secureStorage.delete(key: 'remember_password');
     super.onInit();
   }
 
@@ -58,16 +58,11 @@ class LoginController extends GetxController {
           key: 'remember_email',
           value: emailController.text.trim(),
         );
-        secureStorage.write(
-          key: 'remember_password',
-          value: passwordController.text.trim(),
-        );
       }
       final user = await authenticationRepository.loginWithEmail(
         email: emailController.text.trim(),
         password: passwordController.text.trim(),
       );
-       print('from login ${user.role} ');
       UserController.instance.setUser(user);
 
       if (user.isAgency) {
