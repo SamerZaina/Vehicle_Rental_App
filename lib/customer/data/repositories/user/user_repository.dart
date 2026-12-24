@@ -15,19 +15,15 @@ class UserRepository extends GetxController{
    Future<UserModel> fetchCustomerData() async {
   try {
     final response = await DioClient.dio.get(ApiConstants.customerProfile);
-    print('FETCH CURRENT USER RESPONSE: ${response.data}');
 
     final data = response.data['user'] ?? response.data?? response.data['data'];
     final userJson = Map<String, dynamic>.from(data as Map);
     final user = UserModel.fromJson(userJson);
-    print('from repo  ${user.role}');
     return user;
   }
   on DioException catch (e){
-    print('FETCH CURRENT USER DIO ERROR: ${e.response?.data} ');
     rethrow;
   } catch (e){
-    print('FETCH CURRENT USER UNKNOWN ERROR: $e');
     rethrow;
   }
 
@@ -40,15 +36,11 @@ class UserRepository extends GetxController{
       final data = response.data['agency'] ?? response.data?? response.data['data'];
       final userJson = Map<String, dynamic>.from(data as Map);
       final user = UserModel.fromJson(userJson);
-      print("RAW USER JSON => $userJson");
-      print('from repo  ${user.role}');
       return user;
     }
     on DioException catch (e){
-      print('FETCH CURRENT USER DIO ERROR: ${e.response?.data} ');
       rethrow;
     } catch (e){
-      print('FETCH CURRENT USER UNKNOWN ERROR: $e');
       rethrow;
     }
 
@@ -68,7 +60,6 @@ class UserRepository extends GetxController{
          drivingLicense.path!,
          filename: drivingLicense.name
        );
-       print('{$drivingLicense}');
      }
      final formData = FormData.fromMap({
        '_method' : 'PATCH',
@@ -105,7 +96,6 @@ class UserRepository extends GetxController{
           commercialRegister.path!,
           filename: commercialRegister.name
       );
-      print('{$commercialRegister}');
     }
     final formData = FormData.fromMap({
       '_method' : 'PATCH',
@@ -146,7 +136,6 @@ class UserRepository extends GetxController{
       return response.statusCode == 200;
 
     } catch (e) {
-      print('Upload profile image only error: $e');
       return false;
     }
   }
