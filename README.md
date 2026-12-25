@@ -4,28 +4,41 @@
 
   ![Admin Dashboard](assets/mockups/general_view.png)
 This project implements a **cross-platform Vehicle Rental Mobile Application (MVP)** using **Flutter, GetX, and Dio**.
-The app allows **customers** to browse and book vehicles, **agencies** to manage their fleet, and **administrators** to supervise operations via a Laravel-based web dashboard.
+**Customers** can browse agencies and their vehicles, and **agencies** can manage their profile and add vehicles. The backend is a separate Laravel project.
 
-The system supports **multi-role access, secure authentication, dynamic themes, and real-time booking management**, and is designed as a **functional MVP** to validate core features.
+The interface is in Arabic (right to left). This is an **MVP in progress**: see [Status](#-status) for what works today.
 
 ---
 
-## 🎯 Objectives
+## ✅ Status
 
-* Build a **Minimum Viable Product (MVP)** for vehicle rentals
-* Implement **multi-role access**: Customer, Agency, Admin
-* Enable **secure login**, social login (Google/Facebook), and email verification
-* Manage **bookings, payments, and notifications** efficiently
-* Build responsive and intuitive **UI/UX**
-* Ensure scalability and performance with **GetX state management** and **Dio** for API calls
+**Connected to the backend**
+
+* Customer and agency registration, email login and logout
+* Browsing agencies and their vehicles
+* Customer profile and agency profile
+* Agency home statistics, vehicle list with filters, and adding a vehicle
+* Light and dark themes that follow the device setting
+
+**Screens only (not connected yet)**
+
+* Booking dates, checkout and payment method selection
+* Wishlist and the sample cars on the customer home screen
+* Forgot password, and the Google and Facebook buttons
+
+**Planned**
+
+* Booking and payment requests, booking history, ratings and reviews
+* Editing, deleting and deactivating vehicles
+* Email verification, notifications and a theme switch
 
 ---
 
 ## 👤 Actors & Roles
 
-* **Customer:** Browse, book, rate vehicles, manage profile
-* **Agency:** Add/edit/delete vehicles, manage agency profile
-* **Admin:** Approve/reject users and agencies, full system oversight
+* **Customer:** browses agencies and vehicles, manages a profile
+* **Agency:** adds vehicles, manages the agency profile
+* **Admin:** handled on the backend side, not part of this app
 
 ---
 
@@ -33,10 +46,10 @@ The system supports **multi-role access, secure authentication, dynamic themes, 
 
 * **Frontend:** Flutter, Dart
 * **Backend:** Laravel PHP
-* **Database:** PostegreSQL
+* **Database:** PostgreSQL
 * **State Management:** GetX
 * **Networking / API Calls:** Dio
-* **Authentication:** Email verification, OAuth (Google/Facebook)
+* **Authentication:** Email and password with token
 
 ---
 
@@ -46,7 +59,7 @@ The system supports **multi-role access, secure authentication, dynamic themes, 
 * GetX (state management & routing)
 * Dio (HTTP client & API integration)
 * Laravel PHP
-* MySQL
+* PostgreSQL
 * Git / GitHub
 
 ---
@@ -71,77 +84,12 @@ Vehicle_Rental_App/
 ├── assets/                   # Images, icons, fonts, mockups
 ├── android/                  # Android project files
 ├── ios/                      # iOS project files
-├── test/                     # Unit & widget tests
-├── .dart_tool/
-├── build/
+├── integration_test/         # Login and registration flow test
 ├── pubspec.yaml              # Project dependencies
 ├── pubspec.lock
 ├── LICENSE
 └── README.md
 ```
-
----
-
-## 📋 Functional Requirements
-
-### Customer Functionalities
-
-* Register/login with email, Google, or Facebook
-* Verify account via email
-* Reset password via email or re-authentication
-* View/edit profile information
-* Browse agencies and vehicles
-* Add vehicles to booking cart
-* Place bookings with payment options
-* View booking history & status
-* Rate and review experience
-* Receive in-app notifications
-* Change app theme (Dark/Light)
-* Logout
-
-### Agency Functionalities
-
-* Register/login with email, Google, or Facebook
-* Verify account via email & admin approval
-* View/edit agency profile
-* Add/edit/delete vehicles
-* Activate/deactivate vehicles
-* Receive in-app notifications for bookings and payments
-* Change app theme (Dark/Light)
-* Logout
-
-### Admin Functionalities (Web Dashboard)
-
-* Secure login/logout
-* View and manage all users and agencies
-* Approve/reject accounts
-* Full CRUD capabilities for all entities
-* Monitor system activities
-
----
-
-## 📈 Use Cases
-
-### Customer
-
-* **Register / Login** – Create account, access app
-* **Verify Account** – Activate via email
-* **Social Login** – Login with Google/Facebook
-* **Reset Password** – Update forgotten password
-* **Edit Profile** – Update personal info
-* **Place Booking** – Select vehicle, period, payment
-* **View Booking Status** – Track active and past bookings
-
-### Agency
-
-* **Register / Login** – Create agency account
-* **Manage Vehicles** – Add, edit, delete vehicles
-* **Activate/Deactivate Vehicle** – Control availability
-
-### Admin
-
-* **User & Agency Management** – Approve, restrict, delete accounts
-* **Full Control** – Edit, approve, delete any entity
 
 ---
 
@@ -173,7 +121,7 @@ flutter pub get
 
 ### 3️⃣ Configure Backend
 
-Update `.env` or API constants in `lib/core/` with Laravel API URL.
+Set `baseUrl` in `lib/core/api_constants.dart` to your Laravel API URL. The default, `http://10.0.2.2:8000/api`, reaches your computer from the Android emulator only.
 
 ### 4️⃣ Run App
 
@@ -185,8 +133,7 @@ flutter run
 
 ## 📚 MVP Context
 
-This project is developed as a **Minimum Viable Product (MVP)** to validate the core features of a Vehicle Rental application.
-It is **not purely for educational purposes**, and is intended to demonstrate functional usability and multi-role system workflow.
+This project is developed as a **Minimum Viable Product (MVP)** to validate the core ideas of a vehicle rental application.
 
 ---
 
@@ -216,10 +163,8 @@ The backend handles:
 * Vehicle management (CRUD operations)  
 * Booking management  
 * Admin dashboard operations  
-* Database management (PostegreSQL)  
+* Database management (PostgreSQL)  
 
 ## ⭐ License
 
-This project is an **MVP prototype** and intended for demonstration, testing, and portfolio purposes.
-
----
+Released under the [MIT License](LICENSE).
